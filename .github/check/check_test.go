@@ -250,6 +250,24 @@ func TestCheck_Rules(t *testing.T) {
 			want: "acme/widget/v1.0.json: spec: keys \"k\" and \"\u212a\" differ only in case\n",
 		},
 		{
+			name: "spec object with an exact duplicate key",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true, withSpecKey(testSpec("70B3D59CD0000101", "1.0"),
+				`"meta": {"name": "Widget", "vendor": "Acme"}`)))},
+			want: `acme/widget/v1.0.json: spec: duplicate key "meta"` + "\n",
+		},
+		{
+			name: "spec object keys decoding to the same name",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true, strings.Replace(testSpec("70B3D59CD0000101", "1.0"),
+				`"vendor": "Acme"`, `"vendor": "Acme", "\ud800a": 1, "\udbffa": 2`, 1)))},
+			want: "acme/widget/v1.0.json: spec: duplicate key \"\ufffda\"\n",
+		},
+		{
+			name: "spec object with a duplicate empty key",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true, withSpecKey(testSpec("70B3D59CD0000101", "1.0"),
+				`"": 1, "": 2`)))},
+			want: `acme/widget/v1.0.json: spec: duplicate key ""` + "\n",
+		},
+		{
 			name: "spec bytes that are not UTF-8",
 			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(strings.Replace(envelope("70B3D59CD0000101", "1.0", true, testSpec("70B3D59CD0000101", "1.0")),
 				`"name": "Widget"`, "\"name\": \"Wid\xffget\"", 1))},

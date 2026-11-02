@@ -215,13 +215,18 @@ func checkSpec(rep *reporter, raw json.RawMessage, r *record) {
 		rep.add("spec", "must be valid UTF-8")
 		return
 	}
-	a, b, err := foldedKeyPair(raw)
+	clash, err := findKeyClash(raw)
 	if err != nil {
 		rep.add("spec", "invalid JSON: %s", err)
 		return
 	}
-	if a != "" {
-		rep.add("spec", "keys %q and %q differ only in case", a, b)
+	switch {
+	case clash == nil:
+	case clash.first == clash.second:
+		rep.add("spec", "duplicate key %q", clash.first)
+		return
+	default:
+		rep.add("spec", "keys %q and %q differ only in case", clash.first, clash.second)
 		return
 	}
 	// Compare what the decoder reads: it matches keys case-insensitively and the last one wins.
@@ -270,43 +275,48 @@ func envString(env map[string]json.RawMessage, key string) string {
 	return s
 }
 
-// foldedKeyPair finds two keys of one object equal under case folding: Go keeps the last, jsonb reorders them.
-func foldedKeyPair(raw []byte) (string, string, error) {
-	return walkFolded(json.NewDecoder(bytes.NewReader(raw)))
+// keyClash is two keys of one object with equal decoded names under case folding.
+type keyClash struct {
+	first, second string
 }
 
-func walkFolded(dec *json.Decoder) (string, string, error) {
+// findKeyClash refuses what readers resolve differently: Go keeps the last key, jsonb reorders them.
+func findKeyClash(raw []byte) (*keyClash, error) {
+	return walkKeys(json.NewDecoder(bytes.NewReader(raw)))
+}
+
+func walkKeys(dec *json.Decoder) (*keyClash, error) {
 	tok, err := dec.Token()
 	if err != nil {
-		return "", "", err
+		return nil, err
 	}
 	delim, ok := tok.(json.Delim)
 	if !ok {
-		return "", "", nil
+		return nil, nil
 	}
 	keys := map[string]string{}
 	for dec.More() {
 		if delim == '{' {
 			tok, err := dec.Token()
 			if err != nil {
-				return "", "", err
+				return nil, err
 			}
 			key, ok := tok.(string)
 			if !ok {
-				return "", "", fmt.Errorf("object key %v is not a string", tok)
+				return nil, fmt.Errorf("object key %v is not a string", tok)
 			}
 			folded := foldCase(key)
-			if seen, ok := keys[folded]; ok && seen != key {
-				return seen, key, nil
+			if seen, ok := keys[folded]; ok {
+				return &keyClash{seen, key}, nil
 			}
 			keys[folded] = key
 		}
-		if a, b, err := walkFolded(dec); err != nil || a != "" {
-			return a, b, err
+		if clash, err := walkKeys(dec); err != nil || clash != nil {
+			return clash, err
 		}
 	}
 	_, err = dec.Token()
-	return "", "", err
+	return nil, err
 }
 
 // foldCase maps every rune to the smallest rune of its case-folding orbit, the equivalence strings.EqualFold uses.
