@@ -1,3 +1,5 @@
+Acme/widget/v1.0.json: manufacturer_name: "Acme" gives directory "acme", not "Acme"
 Acme/widget/v1.0.json: path: directory "Acme" must be named "acme"
+beta/widget_2/v1.0.json: device_model_code: "widget_2" is not a valid model code: Model code must contain only lowercase alphanumeric characters and hyphens
 beta/widget_2/v1.0.json: path: directory "widget_2" must be named "widget2"
 gamma/widget/1.0.json: path: file name must be "v1.0.json" for version "1.0"

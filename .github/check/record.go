@@ -9,6 +9,8 @@ import (
 	"path"
 	"strings"
 	"time"
+	"unicode"
+	"unicode/utf8"
 
 	"github.com/Kiloiot/kilo-service-center/KC-Core/pkg/blueprint"
 )
@@ -51,6 +53,7 @@ func readRecord(fsys fs.FS, file string) (*record, []Problem) {
 	checkKeyCase(rep, env)
 	checkEnvelope(rep, env, r)
 	checkFileName(rep, file, r.version)
+	checkIdentity(rep, file, env)
 	checkSpec(rep, env["spec"], r)
 	return r, rep.problems
 }
@@ -207,6 +210,20 @@ func checkSpec(rep *reporter, raw json.RawMessage, r *record) {
 		rep.add("spec", "larger than %d KB", maxSpecBytes>>10)
 		return
 	}
+	// Downstream YAML would carry invalid UTF-8 as !!binary, out of sight of the reviewer.
+	if !utf8.Valid(raw) {
+		rep.add("spec", "must be valid UTF-8")
+		return
+	}
+	a, b, err := foldedKeyPair(raw)
+	if err != nil {
+		rep.add("spec", "invalid JSON: %s", err)
+		return
+	}
+	if a != "" {
+		rep.add("spec", "keys %q and %q differ only in case", a, b)
+		return
+	}
 	// Compare what the decoder reads: it matches keys case-insensitively and the last one wins.
 	spec, err := blueprint.ParseAndValidate(raw)
 	if err != nil {
@@ -219,6 +236,88 @@ func checkSpec(rep *reporter, raw json.RawMessage, r *record) {
 	if r.version != "" && spec.Version != r.version {
 		rep.add("spec.version", "%q does not equal version %q", spec.Version, r.version)
 	}
+}
+
+// checkIdentity requires the directories KiloCenter builds from the envelope on submit: no posing as another vendor.
+func checkIdentity(rep *reporter, file string, env map[string]json.RawMessage) {
+	manufacturerDir, modelDir := path.Split(path.Dir(file))
+	manufacturerDir = strings.TrimSuffix(manufacturerDir, "/")
+	if name := envString(env, "manufacturer_name"); name != "" {
+		requireSegment(rep, "manufacturer_name", name, manufacturerDir, blueprint.PathSegment, "registry path segment")
+	}
+	if code := envString(env, "device_model_code"); code != "" {
+		requireSegment(rep, "device_model_code", code, modelDir, blueprint.CanonicalModelCode, "model code")
+	} else if name := envString(env, "device_model_name"); name != "" {
+		requireSegment(rep, "device_model_name", name, modelDir, blueprint.PathSegment, "registry path segment")
+	}
+}
+
+func requireSegment(rep *reporter, field, value, dir string, segment func(string) (string, error), kind string) {
+	got, err := segment(value)
+	switch {
+	case err != nil:
+		rep.add(field, "%q is not a valid %s: %v", value, kind, err)
+	case got != dir:
+		rep.add(field, "%q gives directory %q, not %q", value, got, dir)
+	}
+}
+
+func envString(env map[string]json.RawMessage, key string) string {
+	var s string
+	if err := json.Unmarshal(env[key], &s); err != nil {
+		return ""
+	}
+	return s
+}
+
+// foldedKeyPair finds two keys of one object equal under case folding: Go keeps the last, jsonb reorders them.
+func foldedKeyPair(raw []byte) (string, string, error) {
+	return walkFolded(json.NewDecoder(bytes.NewReader(raw)))
+}
+
+func walkFolded(dec *json.Decoder) (string, string, error) {
+	tok, err := dec.Token()
+	if err != nil {
+		return "", "", err
+	}
+	delim, ok := tok.(json.Delim)
+	if !ok {
+		return "", "", nil
+	}
+	keys := map[string]string{}
+	for dec.More() {
+		if delim == '{' {
+			tok, err := dec.Token()
+			if err != nil {
+				return "", "", err
+			}
+			key, ok := tok.(string)
+			if !ok {
+				return "", "", fmt.Errorf("object key %v is not a string", tok)
+			}
+			folded := foldCase(key)
+			if seen, ok := keys[folded]; ok && seen != key {
+				return seen, key, nil
+			}
+			keys[folded] = key
+		}
+		if a, b, err := walkFolded(dec); err != nil || a != "" {
+			return a, b, err
+		}
+	}
+	_, err = dec.Token()
+	return "", "", err
+}
+
+// foldCase maps every rune to the smallest rune of its case-folding orbit, the equivalence strings.EqualFold uses.
+func foldCase(s string) string {
+	return strings.Map(func(r rune) rune {
+		smallest := r
+		for f := unicode.SimpleFold(r); f != r; f = unicode.SimpleFold(f) {
+			smallest = min(smallest, f)
+		}
+		return smallest
+	}, s)
 }
 
 func isTypeEUI(s string) bool {

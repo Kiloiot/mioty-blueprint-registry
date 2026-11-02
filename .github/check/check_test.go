@@ -88,13 +88,25 @@ func TestCheck_Rules(t *testing.T) {
 			name: "spec typeEui overridden by a differently cased key the decoder reads last",
 			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true,
 				withSpecKey(testSpec("70B3D59CD0000101", "1.0"), `"TypeEUI": "70B3D59CD0000999"`)))},
+			want: `acme/widget/v1.0.json: spec: keys "typeEui" and "TypeEUI" differ only in case` + "\n",
+		},
+		{
+			name: "spec typeEui read by the decoder under a differently cased key",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true,
+				strings.Replace(testSpec("70B3D59CD0000101", "1.0"), `"typeEui": "70B3D59CD0000101"`, `"TypeEUI": "70B3D59CD0000999"`, 1)))},
 			want: `acme/widget/v1.0.json: spec.typeEui: "70B3D59CD0000999" does not match type_eui "70B3D59CD0000101"` + "\n",
+		},
+		{
+			name: "spec version read by the decoder under a differently cased key",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true,
+				strings.Replace(testSpec("70B3D59CD0000101", "1.0"), `"version": "1.0"`, `"VERSION": "2.0"`, 1)))},
+			want: `acme/widget/v1.0.json: spec.version: "2.0" does not equal version "1.0"` + "\n",
 		},
 		{
 			name: "spec version overridden by a differently cased key the decoder reads last",
 			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true,
 				withSpecKey(testSpec("70B3D59CD0000101", "1.0"), `"VERSION": "2.0"`)))},
-			want: `acme/widget/v1.0.json: spec.version: "2.0" does not equal version "1.0"` + "\n",
+			want: `acme/widget/v1.0.json: spec: keys "version" and "VERSION" differ only in case` + "\n",
 		},
 		{
 			name: "envelope key differing from a known key only in case",
@@ -208,10 +220,65 @@ func TestCheck_Rules(t *testing.T) {
 				"acme/-x/v1.0.json":      file(envelope("70B3D59CD0000105", "1.0", true, testSpec("70B3D59CD0000105", "1.0"))),
 				"beta/---/v1.0.json":     file(envelope("70B3D59CD0000103", "1.0", true, testSpec("70B3D59CD0000103", "1.0"))),
 			},
-			want: `-acme/widget/v1.0.json: path: directory "-acme" must be named "acme"` + "\n" +
+			want: `-acme/widget/v1.0.json: manufacturer_name: "Acme" gives directory "acme", not "-acme"` + "\n" +
+				`-acme/widget/v1.0.json: path: directory "-acme" must be named "acme"` + "\n" +
+				`a--b/widget/v1.0.json: manufacturer_name: "Acme" gives directory "acme", not "a--b"` + "\n" +
 				`a--b/widget/v1.0.json: path: directory "a--b" must be named "a-b"` + "\n" +
+				`acme/-x/v1.0.json: device_model_code: "widget" gives directory "widget", not "-x"` + "\n" +
 				`acme/-x/v1.0.json: path: directory "-x" must be named "x"` + "\n" +
+				`acme/a--b/v1.0.json: device_model_code: "widget" gives directory "widget", not "a--b"` + "\n" +
+				`beta/---/v1.0.json: device_model_code: "widget" gives directory "widget", not "---"` + "\n" +
+				`beta/---/v1.0.json: manufacturer_name: "Acme" gives directory "acme", not "beta"` + "\n" +
 				`beta/---/v1.0.json: path: directory "---" is not a valid registry path segment: ` + blueprint.ErrRegistryPathSegment.Error() + "\n",
+		},
+		{
+			name: "spec object keys equal under case folding: top level",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true, withSpecKey(testSpec("70B3D59CD0000101", "1.0"),
+				`"Uplink": [{"id": 0, "crypto": 0, "payload": [{"name": "t", "component": "c"}]}]`)))},
+			want: `acme/widget/v1.0.json: spec: keys "uplink" and "Uplink" differ only in case` + "\n",
+		},
+		{
+			name: "spec object keys equal under case folding: nested, long s",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true, strings.Replace(testSpec("70B3D59CD0000101", "1.0"),
+				`"vendor": "Acme"`, `"vendor": "Acme", "status": "a", "\u017ftatus": "b"`, 1)))},
+			want: "acme/widget/v1.0.json: spec: keys \"status\" and \"\u017ftatus\" differ only in case\n",
+		},
+		{
+			name: "spec object keys equal under case folding: Kelvin sign in an array element",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(envelope("70B3D59CD0000101", "1.0", true, strings.Replace(testSpec("70B3D59CD0000101", "1.0"),
+				`"component": "c"}`, `"component": "c", "k": 1, "\u212a": 2}`, 1)))},
+			want: "acme/widget/v1.0.json: spec: keys \"k\" and \"\u212a\" differ only in case\n",
+		},
+		{
+			name: "spec bytes that are not UTF-8",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(strings.Replace(envelope("70B3D59CD0000101", "1.0", true, testSpec("70B3D59CD0000101", "1.0")),
+				`"name": "Widget"`, "\"name\": \"Wid\xffget\"", 1))},
+			want: "acme/widget/v1.0.json: spec: must be valid UTF-8\n",
+		},
+		{
+			name: "manufacturer name that is a homoglyph of another directory",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(strings.Replace(envelope("70B3D59CD0000101", "1.0", true, testSpec("70B3D59CD0000101", "1.0")),
+				`"manufacturer_name": "Acme"`, `"manufacturer_name": "\u0405wissphone"`, 1))},
+			want: "acme/widget/v1.0.json: manufacturer_name: \"\u0405wissphone\" gives directory \"wissphone\", not \"acme\"\n",
+		},
+		{
+			name: "model code of another directory",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(strings.Replace(envelope("70B3D59CD0000101", "1.0", true, testSpec("70B3D59CD0000101", "1.0")),
+				`"device_model_code": "widget"`, `"device_model_code": "Gadget"`, 1))},
+			want: `acme/widget/v1.0.json: device_model_code: "Gadget" gives directory "gadget", not "widget"` + "\n",
+		},
+		{
+			name: "model code KiloCenter refuses",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(strings.Replace(envelope("70B3D59CD0000101", "1.0", true, testSpec("70B3D59CD0000101", "1.0")),
+				`"device_model_code": "widget"`, `"device_model_code": "-widget"`, 1))},
+			want: `acme/widget/v1.0.json: device_model_code: "-widget" is not a valid model code: ` + blueprint.ErrModelCodeFormat.Error() + "\n",
+		},
+		{
+			name: "without a model code the directory comes from the model name",
+			fsys: fstest.MapFS{"acme/widget/v1.0.json": file(strings.Replace(envelope("70B3D59CD0000101", "1.0", true, testSpec("70B3D59CD0000101", "1.0")),
+				"\"device_model_name\": \"Widget\",\n  \"device_model_code\": \"widget\",", `"device_model_name": "Widget Pro",`, 1))},
+			want: "acme/widget/v1.0.json: device_model_code: required\n" +
+				`acme/widget/v1.0.json: device_model_name: "Widget Pro" gives directory "widget-pro", not "widget"` + "\n",
 		},
 		{
 			name: "dot directories and non-json files are not records",
