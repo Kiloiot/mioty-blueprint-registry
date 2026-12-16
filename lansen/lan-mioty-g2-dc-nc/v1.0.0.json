@@ -33,19 +33,19 @@
             "component": "bitData"
           },
           {
-            "name": "5min_alarm_on_port_0",
+            "name": "alarm_5min_on_port_0",
             "component": "bitData"
           },
           {
-            "name": "10min_alarm_on_port_0",
+            "name": "alarm_10min_on_port_0",
             "component": "bitData"
           },
           {
-            "name": "1h_alarm_on_port_0",
+            "name": "alarm_1h_on_port_0",
             "component": "bitData"
           },
           {
-            "name": "24h_alarm_on_port_0",
+            "name": "alarm_24h_on_port_0",
             "component": "bitData"
           },
           {
@@ -53,19 +53,19 @@
             "component": "bitData"
           },
           {
-            "name": "5min_alarm_on_port_1",
+            "name": "alarm_5min_on_port_1",
             "component": "bitData"
           },
           {
-            "name": "10min_alarm_on_port_1",
+            "name": "alarm_10min_on_port_1",
             "component": "bitData"
           },
           {
-            "name": "1h_alarm_on_port_1",
+            "name": "alarm_1h_on_port_1",
             "component": "bitData"
           },
           {
-            "name": "24h_alarm_on_port_1",
+            "name": "alarm_24h_on_port_1",
             "component": "bitData"
           },
           {
@@ -107,47 +107,39 @@
       "total_nbr_of_openings_data": {
         "size": 13,
         "type": "uint",
-        "func": "$",
-        "unit": "",
-        "littleEndian": false
+        "func": "$"
       },
       "minutes_since_last_alarm_data": {
         "size": 15,
         "type": "uint",
         "func": "$",
-        "unit": "minutes",
-        "littleEndian": false
+        "unit": "min"
       },
       "duration_last_alarm_data": {
         "size": 12,
         "type": "uint",
         "func": "$",
-        "unit": "minutes",
-        "littleEndian": false
+        "unit": "min"
       },
       "battery": {
         "size": 4,
         "type": "uint",
         "func": "($+18)/10",
-        "unit": "V",
-        "littleEndian": false
+        "unit": "V"
       },
       "years": {
         "size": 5,
         "type": "uint",
         "func": "$",
-        "unit": "years",
-        "littleEndian": false
+        "unit": "a"
       },
       "bitData": {
         "size": 1,
-        "type": "bool",
-        "unit": "",
-        "littleEndian": false
+        "type": "bool"
       }
     }
   },
   "type_eui": "A0412D0920006701",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0.0"
 }

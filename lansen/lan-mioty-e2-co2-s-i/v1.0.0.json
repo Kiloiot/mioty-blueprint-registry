@@ -84,52 +84,44 @@
         "size": 9,
         "type": "uint",
         "func": "$/8-10",
-        "unit": "°C",
-        "littleEndian": false
+        "unit": "°C"
       },
       "humidity": {
         "size": 7,
         "type": "uint",
         "func": "$",
-        "unit": "%",
-        "littleEndian": false
+        "unit": "%"
       },
       "co2": {
         "size": 8,
         "type": "uint",
         "func": "$*20",
-        "unit": "ppm",
-        "littleEndian": false
+        "unit": "ppm"
       },
       "sound": {
         "size": 6,
         "type": "uint",
         "func": "$+40",
-        "unit": "dBM",
-        "littleEndian": false
+        "unit": "dB"
       },
       "battery": {
         "size": 4,
         "type": "uint",
         "func": "($+18)/10",
-        "unit": "V",
-        "littleEndian": false
+        "unit": "V"
       },
       "days": {
         "size": 5,
         "type": "uint",
-        "unit": "days",
-        "littleEndian": false
+        "unit": "d"
       },
       "bitData": {
         "size": 1,
-        "type": "bool",
-        "unit": "",
-        "littleEndian": false
+        "type": "bool"
       }
     }
   },
   "type_eui": "A0412D0920005401",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0.0"
 }

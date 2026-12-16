@@ -2,7 +2,8 @@
 
 [Lansen Systems AB](https://www.lansensystems.com/) builds wireless M-Bus and MIOTY sensors in Sweden
 and links a MIOTY blueprint from each MIOTY product page. The entries below mirror those files; each
-`spec` is Lansen's own file, unchanged apart from re-indentation. Every blueprint carries the product's
+`spec` is Lansen's own file, unchanged apart from re-indentation and the corrections listed under
+[Corrections to the published files](#corrections-to-the-published-files). Every blueprint carries the product's
 Lansen article number in `meta.article`.
 
 Retrieved 2026-08-27.
@@ -22,6 +23,31 @@ Retrieved 2026-08-27.
 
 The kit product LAN-MIOTY-G2-LDP-KIT-1 ships the LAN-MIOTY-G2-LDP transmitter; the directory follows
 the blueprint's own `meta.name`.
+
+## Corrections to the published files
+
+The entries differ from Lansen's upstream files where those files break a rule of the MIOTY
+Application Layer Specification v1.1.0 (ALS). Apart from the renamed values and units listed below,
+the decoded output is identical: the corrected and the upstream `spec` were decoded side by side on
+random payloads and gave the same values. The upstream SHA-256 above still identifies the file each
+entry was derived from.
+
+| Entry | Change | Why (ALS v1.1.0) |
+|---|---|---|
+| all ten | `"littleEndian": false` removed from every component definition | Endianness is a key of the format object only, not a component attribute (2.2.10, Tables 6, 8 and 13). All formats are big-endian, so the byte order is unchanged |
+| all ten | empty `"unit": ""` removed | A value without a unit has no `unit` key; an empty string is not an SI symbol (2.2.9.1, Table 13) |
+| all ten | units `days` → `d`, `years` → `a`, `minutes` → `min`, where used | Unit symbols, not words (2.2.9.1) |
+| lan-mioty-e2-co2-s, lan-mioty-e2-co2-s-i | sound unit `dBM` → `dB` | `dBm` is a power level relative to 1 mW; a sound level is in `dB` (2.2.9.1). See open points |
+| lan-mioty-g2-dc-nc, lan-mioty-g2-dc-no | `5min_alarm_on_port_0` → `alarm_5min_on_port_0`, and the same for `10min`, `1h`, `24h` on ports 0 and 1 (8 names per file) | A component name starts with a letter, `[a-zA-Z][a-zA-Z0-9_]*` (2.2.7.1). Integrations that read these output names need the new names |
+
+Open points for Lansen (left unchanged):
+
+- **lan-mioty-e2-co2**: `version` is `"1.0.5"`, the blueprint revision. `version` holds the version of the
+  specification, `1.0.0` (2.2.3, Table 3); the registry file name follows `version`, so this change is
+  left to the maintainers and Lansen.
+- **lan-mioty-e2-co2-s, lan-mioty-e2-co2-s-i**: whether the sound level is A-weighted (`dB` is used above).
+- **lan-mioty-g2-ldp**: `ad_value`, `trigg_value` and `reset_value` carry the unit `AD`, which is not a
+  unit symbol (2.2.9.1). If these are raw converter counts, the `unit` key can be dropped.
 
 ## MIOTY products without a published blueprint
 

@@ -96,67 +96,57 @@
         "size": 8,
         "type": "uint",
         "func": "$*5",
-        "unit": "AD",
-        "littleEndian": false
+        "unit": "AD"
       },
       "trigg_value": {
         "size": 1,
         "type": "uint",
         "func": "$+700",
-        "unit": "AD",
-        "littleEndian": false
+        "unit": "AD"
       },
       "days_last_leakage": {
         "size": 13,
         "type": "uint",
         "func": "$",
-        "unit": "days",
-        "littleEndian": false
+        "unit": "d"
       },
       "op_years": {
         "size": 5,
         "type": "uint",
         "func": "$",
-        "unit": "years",
-        "littleEndian": false
+        "unit": "a"
       },
       "run_time": {
         "size": 5,
         "type": "uint",
         "func": "$",
-        "unit": "years",
-        "littleEndian": false
+        "unit": "a"
       },
       "duration": {
         "size": 14,
         "type": "uint",
         "func": "$",
-        "unit": "minutes",
-        "littleEndian": false
+        "unit": "min"
       },
       "battery": {
         "size": 4,
         "type": "uint",
         "func": "($+18)/10",
-        "unit": "V",
-        "littleEndian": false
+        "unit": "V"
       },
       "reset_value": {
         "size": 1,
         "type": "uint",
         "func": "$+800",
-        "unit": "AD",
-        "littleEndian": false
+        "unit": "AD"
       },
       "bitData": {
         "size": 1,
-        "type": "bool",
-        "unit": "",
-        "littleEndian": false
+        "type": "bool"
       }
     }
   },
   "type_eui": "A0412D0920006101",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0.0"
 }
