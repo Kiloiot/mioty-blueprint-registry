@@ -34,19 +34,17 @@
         "func": "$/10",
         "size": 16,
         "type": "int",
-        "unit": "%",
-        "littleEndian": false
+        "unit": "%"
       },
       "16bitTemperature": {
         "func": "$/10",
         "size": 16,
         "type": "int",
-        "unit": "°C",
-        "littleEndian": false
+        "unit": "°C"
       }
     }
   },
   "type_eui": "70B3D59CD0000094",
-  "updated_at": "2026-05-11T17:34:21.495407Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }
