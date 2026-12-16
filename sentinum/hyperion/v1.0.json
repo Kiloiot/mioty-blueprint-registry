@@ -17,23 +17,18 @@
     },
     "component": {
       "version": {
-        "littleEndian": false,
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "uint8_t": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint"
       },
       "uint8_t_le": {
-        "littleEndian": true,
         "size": 8,
         "type": "uint"
       },
       "uint16_t": {
-        "littleEndian": false,
         "size": 16,
         "type": "uint"
       },
@@ -43,7 +38,6 @@
         "type": "uint"
       },
       "uint32_t": {
-        "littleEndian": false,
         "size": 32,
         "type": "uint"
       },
@@ -53,7 +47,6 @@
         "type": "uint"
       },
       "uint64_t": {
-        "littleEndian": false,
         "size": 64,
         "type": "uint"
       },
@@ -63,17 +56,14 @@
         "type": "uint"
       },
       "sint8_t": {
-        "littleEndian": false,
         "size": 8,
         "type": "int"
       },
       "sint8_t_le": {
-        "littleEndian": true,
         "size": 8,
         "type": "int"
       },
       "sint16_t": {
-        "littleEndian": false,
         "size": 16,
         "type": "int"
       },
@@ -83,7 +73,6 @@
         "type": "int"
       },
       "sint32_t": {
-        "littleEndian": false,
         "size": 32,
         "type": "int"
       },
@@ -94,42 +83,36 @@
       },
       "voltage_l1": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "V"
       },
       "voltage_l2": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "V"
       },
       "voltage_l3": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "V"
       },
       "voltage_l12": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "V"
       },
       "voltage_l23": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "V"
       },
       "voltage_l31": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "V"
@@ -156,38 +139,32 @@
         "unit": "V"
       },
       "current_ma": {
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "mA"
       },
       "power_w": {
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "W"
       },
       "energy_wh": {
-        "littleEndian": false,
         "size": 64,
         "type": "uint",
         "unit": "Wh"
       },
       "power_factor": {
         "func": "$ / 100",
-        "littleEndian": false,
         "size": 8,
         "type": "int"
       },
       "power_factor_le": {
         "func": "$ / 10",
-        "littleEndian": true,
         "size": 8,
         "type": "int"
       },
       "frequency": {
         "func": "$ / 10",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "Hz"
@@ -696,6 +673,6 @@
     "version": "1.0"
   },
   "type_eui": "FCA84A0000000007",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }

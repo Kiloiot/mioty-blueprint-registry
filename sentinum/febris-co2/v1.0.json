@@ -9,64 +9,50 @@
   "spec": {
     "component": {
       "version": {
-        "littleEndian": false,
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "uplink_counter": {
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "bat_voltage": {
         "func": "$ / 1000",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "V"
       },
       "temperature": {
         "func": "($ / 10) - 100",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "°C"
       },
       "humidity": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "%"
       },
       "co2": {
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "ppm"
       },
       "pressure": {
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "hPa"
       },
       "alarm": {
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "fifo": {
-        "littleEndian": false,
         "size": 16,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "dew_point": {
         "func": "$  - 100",
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "°C"
@@ -141,6 +127,6 @@
     "version": "1.0"
   },
   "type_eui": "FCA84A0300000001",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }

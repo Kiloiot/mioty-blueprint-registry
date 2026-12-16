@@ -10,48 +10,38 @@
     "component": {
       "bat_voltage": {
         "func": "$/1000",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "V"
       },
       "humidity": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "%"
       },
       "internal_temperature": {
         "func": "$  - 128",
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "°C"
       },
       "temperature": {
         "func": "floor((($/10 - 100)*100)+0.5)/100",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "°C"
       },
       "humidity_alarm": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint"
       },
       "uplink_counter": {
-        "func": "",
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "version": {
-        "littleEndian": false,
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       }
     },
     "meta": {
@@ -113,6 +103,6 @@
     "version": "1.0"
   },
   "type_eui": "FCA84A0900000002",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }
