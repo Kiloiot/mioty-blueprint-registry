@@ -10,57 +10,46 @@
     "component": {
       "uint32": {
         "size": 32,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint24": {
         "size": 24,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint16": {
         "size": 16,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint12": {
         "size": 12,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint8": {
         "size": 8,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint7": {
         "size": 7,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint6": {
         "size": 6,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint5": {
         "size": 5,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint4": {
         "size": 4,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint3": {
         "size": 3,
-        "littleEndian": false,
         "type": "uint"
       },
       "uint2": {
         "size": 2,
-        "littleEndian": false,
         "type": "uint"
       },
       "bit": {
@@ -69,37 +58,32 @@
       },
       "Temperature": {
         "size": 7,
-        "littleEndian": false,
         "type": "uint",
         "func": "$ - 42",
         "unit": "°C"
       },
       "Voltage": {
         "size": 8,
-        "littleEndian": false,
         "type": "uint",
         "func": "($*0.008235)+1.6",
         "unit": "V"
       },
       "Percent": {
         "size": 7,
-        "littleEndian": false,
         "type": "uint",
         "unit": "%"
       },
       "Acceleration": {
         "size": 15,
-        "littleEndian": false,
         "type": "uint",
         "func": "$ - 16000",
         "unit": "mg"
       },
       "Rssi": {
         "size": 7,
-        "littleEndian": false,
         "type": "uint",
         "func": "-$",
-        "unit": "dbm"
+        "unit": "dBm"
       },
       "SerialNumber": {
         "size": 104,
@@ -111,24 +95,52 @@
       },
       "EPRssi": {
         "size": 8,
-        "littleEndian": false,
         "type": "uint",
         "func": "($*0.5)-150",
-        "unit": "dbm"
+        "unit": "dBm"
       },
       "EPEqsnr": {
         "size": 8,
-        "littleEndian": false,
         "type": "uint",
         "func": "($*0.25)-32",
-        "unit": "db"
+        "unit": "dB"
+      },
+      "hiddenUint4": {
+        "size": 4,
+        "type": "uint",
+        "hidden": true
+      },
+      "hiddenBit": {
+        "size": 1,
+        "type": "bool",
+        "hidden": true
+      },
+      "hiddenUint6": {
+        "size": 6,
+        "type": "uint",
+        "hidden": true
+      },
+      "hiddenUint5": {
+        "size": 5,
+        "type": "uint",
+        "hidden": true
+      },
+      "hiddenUint2": {
+        "size": 2,
+        "type": "uint",
+        "hidden": true
+      },
+      "hiddenUint3": {
+        "size": 3,
+        "type": "uint",
+        "hidden": true
       }
     },
     "meta": {
       "name": "m.Button protocol",
       "vendor": "Swissphone"
     },
-    "typeEui": "5c335cf96d627001",
+    "typeEui": "5C335CF96D627001",
     "uplink": [
       {
         "id": 224,
@@ -202,9 +214,8 @@
             "name": "txPowerLevel"
           },
           {
-            "component": "uint4",
-            "name": "padding",
-            "hidden": true
+            "component": "hiddenUint4",
+            "name": "padding"
           }
         ]
       },
@@ -212,9 +223,8 @@
         "id": 225,
         "payload": [
           {
-            "component": "bit",
-            "name": "accPresent",
-            "hidden": true
+            "component": "hiddenBit",
+            "name": "accPresent"
           },
           {
             "component": "bit",
@@ -321,16 +331,14 @@
             "condition": "$accPresent"
           },
           {
-            "component": "bit",
-            "name": "padding",
-            "condition": "$accPresent",
-            "hidden": true
+            "component": "hiddenBit",
+            "name": "padding1",
+            "condition": "$accPresent"
           },
           {
-            "component": "uint6",
-            "name": "padding",
-            "condition": "!$accPresent",
-            "hidden": true
+            "component": "hiddenUint6",
+            "name": "padding2",
+            "condition": "!$accPresent"
           }
         ]
       },
@@ -458,9 +466,8 @@
             "name": "temperature"
           },
           {
-            "component": "uint6",
-            "name": "padding",
-            "hidden": true
+            "component": "hiddenUint6",
+            "name": "padding"
           }
         ]
       },
@@ -468,9 +475,8 @@
         "id": 227,
         "payload": [
           {
-            "component": "bit",
-            "name": "accPresent",
-            "hidden": true
+            "component": "hiddenBit",
+            "name": "accPresent"
           },
           {
             "component": "bit",
@@ -617,10 +623,9 @@
             "condition": "$accPresent"
           },
           {
-            "component": "uint5",
+            "component": "hiddenUint5",
             "name": "padding",
-            "condition": "!$accPresent",
-            "hidden": true
+            "condition": "!$accPresent"
           }
         ]
       },
@@ -684,9 +689,8 @@
             "name": "temperature"
           },
           {
-            "component": "uint2",
-            "name": "beaconNb",
-            "hidden": true
+            "component": "hiddenUint2",
+            "name": "beaconNb"
           },
           {
             "component": "uint16",
@@ -749,28 +753,24 @@
             "condition": "$beaconNb \u003e= 3"
           },
           {
-            "component": "uint4",
-            "name": "padding",
-            "condition": "$beaconNb == 0",
-            "hidden": true
+            "component": "hiddenUint4",
+            "name": "padding1",
+            "condition": "$beaconNb == 0"
           },
           {
-            "component": "bit",
-            "name": "padding",
-            "condition": "$beaconNb == 1",
-            "hidden": true
+            "component": "hiddenBit",
+            "name": "padding2",
+            "condition": "$beaconNb == 1"
           },
           {
-            "component": "uint6",
-            "name": "padding",
-            "condition": "$beaconNb == 2",
-            "hidden": true
+            "component": "hiddenUint6",
+            "name": "padding3",
+            "condition": "$beaconNb == 2"
           },
           {
-            "component": "uint3",
-            "name": "padding",
-            "condition": "$beaconNb == 3",
-            "hidden": true
+            "component": "hiddenUint3",
+            "name": "padding4",
+            "condition": "$beaconNb == 3"
           }
         ]
       },
@@ -859,7 +859,8 @@
           },
           {
             "component": "SerialNumber",
-            "name": "S/N"
+            "name": "SN",
+            "label": "S/N"
           },
           {
             "component": "uint32",
@@ -1766,9 +1767,8 @@
             "name": "testModeInterval"
           },
           {
-            "component": "uint3",
-            "name": "padding",
-            "hidden": true
+            "component": "hiddenUint3",
+            "name": "padding"
           }
         ]
       },
@@ -1860,9 +1860,8 @@
         "id": 225,
         "payload": [
           {
-            "component": "bit",
-            "name": "resetCounterPresent",
-            "hidden": true
+            "component": "hiddenBit",
+            "name": "resetCounterPresent"
           },
           {
             "component": "uint4",
@@ -1929,15 +1928,13 @@
             "condition": "$resetCounterPresent"
           },
           {
-            "component": "uint4",
-            "name": "padding",
-            "hidden": true,
+            "component": "hiddenUint4",
+            "name": "padding1",
             "condition": "$resetCounterPresent"
           },
           {
-            "component": "uint3",
-            "name": "padding",
-            "hidden": true,
+            "component": "hiddenUint3",
+            "name": "padding2",
             "condition": "!$resetCounterPresent"
           }
         ]
@@ -2846,9 +2843,8 @@
             "name": "testModeInterval"
           },
           {
-            "component": "uint3",
-            "name": "padding",
-            "hidden": true
+            "component": "hiddenUint3",
+            "name": "padding"
           }
         ]
       }
@@ -2856,6 +2852,6 @@
     "version": "0.1.0"
   },
   "type_eui": "5C335CF96D627001",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "0.1.0"
 }

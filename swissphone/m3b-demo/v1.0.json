@@ -10,94 +10,75 @@
     "component": {
       "rssi": {
         "func": "$/10",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "dBm"
       },
       "snr": {
         "func": "$/10",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
-        "unit": "db"
+        "unit": "dB"
       },
       "timestamp": {
-        "func": "",
-        "littleEndian": false,
         "size": 32,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "acceleration": {
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "mG"
       },
       "humidity": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "%"
       },
       "pressure": {
         "func": "$/10",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "hPa"
       },
       "temperature": {
         "func": "$ / 10.0 - 273.1",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "°C"
       },
       "degree": {
         "func": "$ / 10000000.0",
-        "littleEndian": false,
         "size": 32,
         "type": "int",
         "unit": "°"
       },
       "accuracy": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "m"
       },
       "speed": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "km/h"
       },
       "voltage": {
         "func": "$ / 1000.0",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "V"
       },
       "uint16": {
-        "littleEndian": false,
         "size": 16,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "uint7": {
-        "littleEndian": false,
         "size": 7,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "bit": {
-        "littleEndian": false,
         "size": 1,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       }
     },
     "downlink": [
@@ -127,26 +108,30 @@
       "name": "m3b demo applications",
       "vendor": "Swissphone"
     },
-    "typeEui": "5c335cf96d336200",
+    "typeEui": "5C335CF96D336200",
     "uplink": [
       {
         "id": 0,
         "payload": [
           {
             "component": "uint16",
-            "name": "Manual msg nr"
+            "name": "Manual_msg_nr",
+            "label": "Manual msg nr"
           },
           {
             "component": "acceleration",
-            "name": "Acc X"
+            "name": "Acc_X",
+            "label": "Acc X"
           },
           {
             "component": "acceleration",
-            "name": "Acc Y"
+            "name": "Acc_Y",
+            "label": "Acc Y"
           },
           {
             "component": "acceleration",
-            "name": "Acc Z"
+            "name": "Acc_Z",
+            "label": "Acc Z"
           },
           {
             "component": "voltage",
@@ -171,15 +156,18 @@
           },
           {
             "component": "acceleration",
-            "name": "Acc X"
+            "name": "Acc_X",
+            "label": "Acc X"
           },
           {
             "component": "acceleration",
-            "name": "Acc Y"
+            "name": "Acc_Y",
+            "label": "Acc Y"
           },
           {
             "component": "acceleration",
-            "name": "Acc Z"
+            "name": "Acc_Z",
+            "label": "Acc Z"
           },
           {
             "component": "voltage",
@@ -204,7 +192,8 @@
           },
           {
             "component": "uint16",
-            "name": "msg nr"
+            "name": "msg_nr",
+            "label": "msg nr"
           },
           {
             "component": "degree",
@@ -233,7 +222,8 @@
         "payload": [
           {
             "component": "uint16",
-            "name": "Periodic msg nr"
+            "name": "Periodic_msg_nr",
+            "label": "Periodic msg nr"
           },
           {
             "component": "voltage",
@@ -245,6 +235,6 @@
     "version": "1.0"
   },
   "type_eui": "5C335CF96D336200",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }
