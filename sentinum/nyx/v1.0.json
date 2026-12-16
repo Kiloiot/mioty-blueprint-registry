@@ -9,105 +9,74 @@
   "spec": {
     "component": {
       "base_id": {
-        "func": "",
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "major_version": {
-        "func": "",
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "minor_version": {
-        "func": "",
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "product_version": {
-        "func": "",
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "uplink_counter": {
-        "func": "",
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "battery_voltage": {
         "func": "$/1000",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "V"
       },
       "internal_temperature": {
         "func": "($ / 10) - 100",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "°C"
       },
       "humidity": {
-        "func": "",
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "%"
       },
       "dew_point": {
         "func": "$ / 10 - 100",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "°C"
       },
       "alarm_level": {
-        "func": "",
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "raw_lux": {
         "func": "(1 \u003c\u003c ($ \u003e\u003e 12)) * ($ \u0026 0x0FFF) * 0.01",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "lx"
       },
       "bme_status": {
-        "func": "",
-        "littleEndian": false,
         "size": 8,
-        "type": "int",
-        "unit": ""
+        "type": "int"
       },
       "pressure": {
-        "func": "",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "Pa"
       },
       "iaq_status": {
-        "func": "",
-        "littleEndian": false,
         "size": 8,
-        "type": "int",
-        "unit": ""
+        "type": "int"
       },
       "iaq_index": {
-        "func": "",
-        "littleEndian": false,
         "size": 16,
-        "type": "int",
-        "unit": ""
+        "type": "int"
       }
     },
     "meta": {
@@ -116,7 +85,7 @@
       "name": "Nyx",
       "vendor": "Sentinum"
     },
-    "typeEui": "fca84a0700000000",
+    "typeEui": "FCA84A0700000000",
     "uplink": [
       {
         "id": 0,
@@ -192,6 +161,6 @@
     "version": "1.0"
   },
   "type_eui": "FCA84A0700000000",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }

@@ -9,72 +9,57 @@
   "spec": {
     "component": {
       "alarm": {
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "amplitude": {
-        "littleEndian": false,
         "size": 16,
         "type": "int"
       },
       "bat_voltage": {
         "func": "$ / 1000",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "V"
       },
       "distance": {
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "mm"
       },
       "int16_t": {
-        "littleEndian": false,
         "size": 16,
         "type": "int"
       },
       "int8_t": {
-        "littleEndian": false,
         "size": 8,
         "type": "int"
       },
       "status": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint"
       },
       "temperature": {
         "func": "$  - 128",
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "°C"
       },
       "uint16_t": {
-        "littleEndian": false,
         "size": 16,
         "type": "uint"
       },
       "uint8_t": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint"
       },
       "uplink_counter": {
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "version": {
-        "littleEndian": false,
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       }
     },
     "meta": {
@@ -221,52 +206,32 @@
           },
           {
             "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x00",
-            "name": "TOF_Hist_Status"
-          },
-          {
-            "component": "distance",
-            "condition": "($Histo_Type) == 0x00",
-            "name": "Tof_Hist_Distance"
-          },
-          {
-            "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x00",
-            "name": "TOF_Peaks_Idx"
-          },
-          {
-            "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x00",
-            "name": "Tof_Peaks_Num"
-          },
-          {
-            "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x01",
+            "condition": "($Product_Version \u0026 0x01) == 0x01 \u0026\u0026 ($Minor_Version) \u003e= 2 \u0026\u0026 ($Histo_Type) == 0x01",
             "name": "TOF_NoHist_Status"
           },
           {
             "component": "uint16_t",
-            "condition": "($Histo_Type) == 0x01",
+            "condition": "($Product_Version \u0026 0x01) == 0x01 \u0026\u0026 ($Minor_Version) \u003e= 2 \u0026\u0026 ($Histo_Type) == 0x01",
             "name": "Tof_NoHist_Distance"
           },
           {
             "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x01",
+            "condition": "($Product_Version \u0026 0x01) == 0x01 \u0026\u0026 ($Minor_Version) \u003e= 2 \u0026\u0026 (($Histo_Type) == 0x00 || ($Histo_Type) == 0x01)",
             "name": "TOF_Hist_Status"
           },
           {
             "component": "distance",
-            "condition": "($Histo_Type) == 0x01",
+            "condition": "($Product_Version \u0026 0x01) == 0x01 \u0026\u0026 ($Minor_Version) \u003e= 2 \u0026\u0026 (($Histo_Type) == 0x00 || ($Histo_Type) == 0x01)",
             "name": "Tof_Hist_Distance"
           },
           {
             "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x01",
+            "condition": "($Product_Version \u0026 0x01) == 0x01 \u0026\u0026 ($Minor_Version) \u003e= 2 \u0026\u0026 (($Histo_Type) == 0x00 || ($Histo_Type) == 0x01)",
             "name": "TOF_Peaks_Idx"
           },
           {
             "component": "uint8_t",
-            "condition": "($Histo_Type) == 0x01",
+            "condition": "($Product_Version \u0026 0x01) == 0x01 \u0026\u0026 ($Minor_Version) \u003e= 2 \u0026\u0026 (($Histo_Type) == 0x00 || ($Histo_Type) == 0x01)",
             "name": "Tof_Peaks_Num"
           }
         ]
@@ -275,6 +240,6 @@
     "version": "2.0"
   },
   "type_eui": "FCA84A0100000000",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "2.0"
 }

@@ -9,61 +9,47 @@
   "spec": {
     "component": {
       "version": {
-        "littleEndian": false,
         "size": 4,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "temperature": {
         "func": "($ / 10) - 100",
-        "littleEndian": false,
         "size": 16,
         "type": "int",
         "unit": "°C"
       },
       "uplink_counter": {
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "bat_voltage": {
         "func": "$ / 1000.0",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "V"
       },
       "dew_point": {
         "func": "($ / 10) - 100",
-        "littleEndian": false,
         "size": 16,
         "type": "uint",
         "unit": "°C"
       },
       "humidity": {
-        "littleEndian": false,
         "size": 8,
         "type": "uint",
         "unit": "%"
       },
       "empty": {
-        "littleEndian": false,
         "size": 32,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "alarm": {
-        "littleEndian": false,
         "size": 8,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       },
       "fifo": {
-        "littleEndian": false,
         "size": 16,
-        "type": "uint",
-        "unit": ""
+        "type": "uint"
       }
     },
     "meta": {
@@ -131,6 +117,6 @@
     "version": "1.0"
   },
   "type_eui": "FCA84A0300000000",
-  "updated_at": "2026-08-27T00:00:00Z",
+  "updated_at": "2026-12-16T00:00:00Z",
   "version": "1.0"
 }
